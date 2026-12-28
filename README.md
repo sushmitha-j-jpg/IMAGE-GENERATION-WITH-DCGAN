@@ -1,51 +1,305 @@
-Image Generation with DCGAN
 
-Deep Convolutional Generative Adversarial Network
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Generation with DCGAN</title>
 
-📌 Project Overview
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-Image Generation with DCGAN is a deep learning project that uses Generative Adversarial Networks (GANs) to generate new artificial images based on patterns learned from an existing image dataset.
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    color: #263238;
+    line-height: 1.7;
+}
 
-The project consists of two neural networks: a Generator and a Discriminator. The Generator creates new images using random noise, while the Discriminator evaluates whether an image is real or generated. Both networks compete during training to improve the quality and realism of generated images.
+header {
+    background: linear-gradient(135deg, #172554, #4338ca);
+    color: white;
+    padding: 65px 20px;
+    text-align: center;
+}
 
-The main objective is to develop an AI-based image generation system capable of producing new images that resemble the original training dataset.
+header h1 {
+    font-size: 38px;
+    margin-bottom: 10px;
+}
 
-🎯 Objectives
+header p {
+    font-size: 18px;
+    color: #dbeafe;
+}
 
-- Understand the working of Generative Adversarial Networks.
-- Develop Generator and Discriminator neural networks.
-- Train a DCGAN model using an image dataset.
-- Generate new images using learned image features.
-- Improve image quality through stable training techniques.
-- Visualize and evaluate generated images.
+nav {
+    background: #172554;
+    padding: 15px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+}
 
-🧠 Project Architecture
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 12px;
+    font-size: 14px;
+}
 
-The DCGAN architecture contains two main components:
+nav a:hover {
+    color: #93c5fd;
+}
 
-1. Generator
+.container {
+    max-width: 1050px;
+    margin: auto;
+    padding: 25px 20px;
+}
 
-The Generator takes random noise as input and transforms it into artificial images using convolutional neural network layers.
+section {
+    background: white;
+    padding: 28px;
+    margin: 25px 0;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+}
 
-2. Discriminator
+h2 {
+    color: #3730a3;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #e0e7ff;
+    padding-bottom: 8px;
+}
 
-The Discriminator receives real and generated images and learns to distinguish between them.
+h3 {
+    color: #4338ca;
+    margin: 15px 0 8px;
+}
 
-3. Adversarial Training
+p {
+    margin-bottom: 12px;
+}
 
-Both networks are trained together. The Generator attempts to produce realistic images, while the Discriminator improves its ability to identify generated images.
+ul, ol {
+    padding-left: 25px;
+}
 
-⚙️ Technologies Used
+li {
+    margin-bottom: 7px;
+}
 
-- Programming Language: Python
-- Deep Learning Framework: TensorFlow / Keras
-- Dataset: MNIST / Fashion-MNIST
-- Development Environment: Google Colab / Jupyter Notebook
-- Libraries: NumPy, Matplotlib
-- Optional Interface: Streamlit
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+}
 
-📂 Project Structure
+.card {
+    background: #eef2ff;
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 4px solid #4f46e5;
+}
 
+.card h3 {
+    margin-top: 0;
+}
+
+pre {
+    background: #172033;
+    color: #dbeafe;
+    padding: 20px;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin: 15px 0;
+}
+
+.badge {
+    display: inline-block;
+    background: #e0e7ff;
+    color: #3730a3;
+    padding: 7px 13px;
+    border-radius: 20px;
+    margin: 5px;
+    font-size: 14px;
+}
+
+footer {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 30px;
+}
+
+@media(max-width:600px) {
+    header h1 {
+        font-size: 28px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px;
+    }
+
+    section {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Image Generation with DCGAN</h1>
+    <p>Deep Convolutional Generative Adversarial Network</p>
+    <p>Deep Learning | Artificial Intelligence | Generative AI</p>
+</header>
+
+<nav>
+    <a href="#overview">Overview</a>
+    <a href="#objectives">Objectives</a>
+    <a href="#architecture">Architecture</a>
+    <a href="#dataset">Dataset</a>
+    <a href="#workflow">Workflow</a>
+    <a href="#setup">Setup</a>
+    <a href="#applications">Applications</a>
+</nav>
+
+<div class="container">
+
+<section id="overview">
+    <h2>📌 Project Overview</h2>
+
+    <p>
+        Image Generation with DCGAN is a deep learning project
+        that uses Generative Adversarial Networks (GANs) to
+        generate new artificial images based on patterns learned
+        from an existing image dataset.
+    </p>
+
+    <p>
+        The project consists of two neural networks: a Generator
+        and a Discriminator. The Generator creates new images
+        using random noise, while the Discriminator evaluates
+        whether an image is real or generated.
+    </p>
+
+    <p>
+        Both networks compete during training to improve the
+        quality and realism of generated images.
+    </p>
+</section>
+
+<section id="objectives">
+    <h2>🎯 Project Objectives</h2>
+
+    <ul>
+        <li>Understand the working of Generative Adversarial Networks.</li>
+        <li>Develop Generator and Discriminator neural networks.</li>
+        <li>Train a DCGAN model using an image dataset.</li>
+        <li>Generate new images using learned image features.</li>
+        <li>Improve image quality through stable training techniques.</li>
+        <li>Visualize and evaluate generated images.</li>
+    </ul>
+</section>
+
+<section id="architecture">
+    <h2>🧠 Project Architecture</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>1. Generator</h3>
+            <p>
+                The Generator takes random noise as input and
+                transforms it into artificial images using
+                convolutional neural network layers.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>2. Discriminator</h3>
+            <p>
+                The Discriminator receives real and generated
+                images and learns to distinguish between them.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>3. Adversarial Training</h3>
+            <p>
+                Both networks are trained together. The Generator
+                attempts to produce realistic images, while the
+                Discriminator improves its ability to identify
+                generated images.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <h2>⚙️ Technologies Used</h2>
+
+    <div>
+        <span class="badge">Python</span>
+        <span class="badge">TensorFlow</span>
+        <span class="badge">Keras</span>
+        <span class="badge">NumPy</span>
+        <span class="badge">Matplotlib</span>
+        <span class="badge">Streamlit</span>
+        <span class="badge">Jupyter Notebook</span>
+        <span class="badge">Google Colab</span>
+    </div>
+</section>
+
+<section id="dataset">
+    <h2>📊 Dataset</h2>
+
+    <h3>MNIST Dataset</h3>
+    <ul>
+        <li>Contains handwritten digit images.</li>
+        <li>Includes digits from 0 to 9.</li>
+        <li>Suitable for learning basic image generation.</li>
+    </ul>
+
+    <h3>Fashion-MNIST Dataset</h3>
+    <ul>
+        <li>Contains grayscale clothing images.</li>
+        <li>Includes different categories of fashion items.</li>
+        <li>Suitable for experimenting with more complex patterns.</li>
+    </ul>
+</section>
+
+<section id="workflow">
+    <h2>🔄 Working Process</h2>
+
+    <ol>
+        <li>Collect the image dataset.</li>
+        <li>Load and preprocess the images.</li>
+        <li>Normalize pixel values.</li>
+        <li>Develop the Generator network.</li>
+        <li>Develop the Discriminator network.</li>
+        <li>Combine both networks into the DCGAN architecture.</li>
+        <li>Train the model using adversarial learning.</li>
+        <li>Generate new images from random noise.</li>
+        <li>Visualize and evaluate the generated results.</li>
+    </ol>
+</section>
+
+<section>
+    <h2>📂 Project Structure</h2>
+
+<pre>
 Image-Generation-DCGAN/
 │
 ├── dataset/
@@ -65,93 +319,129 @@ Image-Generation-DCGAN/
 ├── requirements.txt
 ├── README.md
 └── .gitignore
+</pre>
+</section>
 
-The structure can be adjusted according to the actual implementation.
+<section id="setup">
+    <h2>💻 Installation and Setup</h2>
 
-📊 Dataset
+    <h3>Step 1: Clone the Repository</h3>
+<pre>
+git clone https://github.com/sushmitha-j-jpg/IMAGE-GENERATION-WITH-DCGAN.git
+</pre>
 
-The project can use the following datasets:
+    <h3>Step 2: Navigate to the Project</h3>
+<pre>
+cd IMAGE-GENERATION-WITH-DCGAN
+</pre>
 
-MNIST Dataset
+    <h3>Step 3: Install Required Libraries</h3>
+<pre>
+pip install -r requirements.txt
+</pre>
 
-- Contains handwritten digit images.
-- Includes digits from 0 to 9.
-- Suitable for learning basic image generation.
+    <h3>Step 4: Run Jupyter Notebook</h3>
+<pre>
+jupyter notebook
+</pre>
 
-Fashion-MNIST Dataset
+    <p>
+        Open the dcgan_training.ipynb notebook and execute
+        the cells in order.
+    </p>
+</section>
 
-- Contains grayscale clothing images.
-- Includes different categories of fashion items.
-- Suitable for experimenting with more complex image patterns.
+<section>
+    <h2>📦 Requirements</h2>
 
-🔄 Working Process
-
-1. Collect the image dataset.
-2. Load and preprocess the images.
-3. Normalize pixel values.
-4. Develop the Generator network.
-5. Develop the Discriminator network.
-6. Combine both networks into the DCGAN architecture.
-7. Train the model using adversarial learning.
-8. Generate new images from random noise.
-9. Visualize and evaluate the generated results.
-
-📦 Requirements
-
-The project requires the following Python libraries:
-
+<pre>
 tensorflow
 numpy
 matplotlib
 streamlit
 pillow
+jupyter
+notebook
+</pre>
+</section>
 
-📈 Expected Results
+<section>
+    <h2>📈 Expected Results</h2>
 
-The trained DCGAN model is expected to:
+    <ul>
+        <li>Generate new artificial images.</li>
+        <li>Learn visual patterns from the training dataset.</li>
+        <li>Produce images resembling the original dataset.</li>
+        <li>Display generated images for visual evaluation.</li>
+        <li>Show improvements in generated image quality during training.</li>
+    </ul>
+</section>
 
-- Generate new artificial images.
-- Learn visual patterns from the training dataset.
-- Produce images resembling the original dataset.
-- Display generated images for visual evaluation.
-- Show improvements in generated image quality during training.
+<section>
+    <h2>🚀 Future Enhancements</h2>
 
-🚀 Future Enhancements
+    <ul>
+        <li>Generate higher-resolution images.</li>
+        <li>Experiment with different image datasets.</li>
+        <li>Improve Generator and Discriminator architectures.</li>
+        <li>Implement advanced GAN training techniques.</li>
+        <li>Develop an interactive web application.</li>
+        <li>Explore conditional image generation.</li>
+    </ul>
+</section>
 
-- Generate higher-resolution images.
-- Experiment with different image datasets.
-- Improve Generator and Discriminator architectures.
-- Implement advanced GAN training techniques.
-- Develop an interactive web application.
-- Explore conditional image generation.
+<section id="applications">
+    <h2>🌟 Applications</h2>
 
-🌟 Applications
+    <ul>
+        <li>Artificial image generation.</li>
+        <li>Computer vision research.</li>
+        <li>Synthetic dataset creation.</li>
+        <li>Digital art generation.</li>
+        <li>Deep learning experimentation.</li>
+        <li>Image augmentation.</li>
+    </ul>
+</section>
 
-- Artificial image generation.
-- Computer vision research.
-- Synthetic dataset creation.
-- Digital art generation.
-- Deep learning experimentation.
-- Image augmentation.
+<section>
+    <h2>📌 Conclusion</h2>
 
-📌 Conclusion
+    <p>
+        This project demonstrates the application of Deep
+        Convolutional Generative Adversarial Networks in
+        artificial image generation.
+    </p>
 
-This project demonstrates the application of Deep Convolutional Generative Adversarial Networks in artificial image generation. By combining Generator and Discriminator networks, the system learns image patterns and produces new images based on the training data. The project provides practical experience in deep learning, convolutional neural networks and generative AI.
+    <p>
+        By combining Generator and Discriminator networks,
+        the system learns image patterns and produces new
+        images based on the training data.
+    </p>
 
-👩‍💻 Project Information
+    <p>
+        The project provides practical experience in deep
+        learning, convolutional neural networks and generative AI.
+    </p>
+</section>
 
-Project Title: Image Generation with DCGAN
+<section>
+    <h2>👩‍💻 Project Information</h2>
 
-Domain: Artificial Intelligence and Deep Learning
+    <p><strong>Project Title:</strong> Image Generation with DCGAN</p>
+    <p><strong>Domain:</strong> Artificial Intelligence and Deep Learning</p>
+    <p><strong>Framework:</strong> TensorFlow / Keras</p>
+    <p><strong>Language:</strong> Python</p>
+    <p><strong>Development Platform:</strong> Google Colab</p>
+    <p><strong>Project Type:</strong> Deep Learning and Generative AI</p>
+</section>
 
-Framework: TensorFlow / Keras
+</div>
 
-Language: Python
+<footer>
+    <p>Developed as an Academic Deep Learning Project</p>
+    <p>Image Generation with DCGAN © 2026</p>
+</footer>
 
-Development Platform: Google Colab
+</body>
+</html>
 
-Project Type: Deep Learning and Generative AI
-
----
-
-Developed as an academic deep learning project.
