@@ -96,28 +96,6 @@ Fashion-MNIST Dataset
 8. Generate new images from random noise.
 9. Visualize and evaluate the generated results.
 
-💻 Installation and Setup
-
-Step 1: Clone the Repository
-
-git clone https://github.com/your-username/Image-Generation-DCGAN.git
-
-Step 2: Navigate to the Project
-
-cd Image-Generation-DCGAN
-
-Step 3: Install Required Libraries
-
-pip install -r requirements.txt
-
-Step 4: Run the Project
-
-Run the training notebook in Google Colab or Jupyter Notebook.
-
-jupyter notebook
-
-Open the "dcgan_training.ipynb" notebook and execute the cells in order.
-
 📦 Requirements
 
 The project requires the following Python libraries:
